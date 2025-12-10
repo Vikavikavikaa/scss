@@ -1,0 +1,110 @@
+/* цвета */
+$rose: #ff69b4;
+$dark-rose: #ff1493;
+$light-bg: #fff0f5;
+$border: #ffb6c1;
+
+
+body {
+  font-family: Arial, sans-serif;
+  background: $light-bg;
+  color: #333;
+  margin: 0;
+  padding: 0;
+
+  h1, h2 {
+    color: $rose;
+  }
+
+  a {
+    color: $rose;
+    text-decoration: none;
+    &:hover {
+      color: $dark-rose;
+      text-decoration: underline;
+    }
+  }
+
+  nav {
+    margin: 16px 0;
+  }
+
+  main {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 0 16px 32px;
+  }
+
+  section {
+    margin-bottom: 24px;
+  }
+}
+
+
+@mixin table-cell($pad: 8px) {
+  padding: $pad;
+  border: 1px solid $border;
+}
+
+
+$table-header-bg: lighten($rose, 30%);
+
+
+$is-dark: false;
+body {
+  @if $is-dark {
+    background: #111;
+    color: #eee;
+  }
+}
+
+
+@for $i from 1 to 2 {
+  .section-gap {
+    margin-bottom: $i * 24px;
+  }
+}
+
+%card {
+  background: white;
+  border-radius: 4px;
+  padding: 16px;
+}
+
+section {
+  @extend %card; // 8. Extend
+}
+
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  th, td {
+    @include table-cell(); // ← миксин
+  }
+  th {
+    background: $table-header-bg;
+    color: $rose;
+  }
+}
+
+form {
+  label { font-weight: bold; margin-top: 12px; display: block; }
+  input, textarea {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid $border;
+    border-radius: 4px;
+    box-sizing: border-box;
+  }
+  button {
+    margin-top: 12px;
+    padding: 8px 16px;
+    background: $rose;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    &:hover { background: $dark-rose; }
+  }
+}
